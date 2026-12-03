@@ -1,0 +1,27 @@
+# EMI website — Apache rules for Hostinger (LiteSpeed/Apache)
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # force HTTPS (uncomment after your SSL certificate is active)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # never serve source/config/database files
+  RewriteRule ^(app|database|tools)(/|$) - [F,L]
+  RewriteRule ^(config(\.sample)?\.php|README.*\.md)$ - [F,L]
+
+  # everything that is not a real file goes to the front controller
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|woff2?|pdf|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

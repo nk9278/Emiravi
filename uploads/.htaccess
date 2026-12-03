@@ -1,0 +1,6 @@
+# Uploaded files are static assets only — never execute scripts from here.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .phar
