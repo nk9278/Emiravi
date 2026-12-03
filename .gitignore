@@ -1,3 +1,2 @@
-config.php
-database/emi_full_import.sql
 .DS_Store
+database/emi_full_import.sql
